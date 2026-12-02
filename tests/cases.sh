@@ -34,3 +34,5 @@ scenario T23 'R05,R07,R08,R11' '0 сразу ниже диапазона; пер
     2 '' 'ERROR ROW 5' "${args[@]}" "$fixtures/first-error.csv"
 scenario T24 'R07,R08,R11' '6 сразу выше диапазона' "$fixtures/above-range.csv" 2 '' "$bad_row" "${args[@]}" "$fixtures/above-range.csv"
 scenario T25 'R07,R08,R11' 'не-ASCII-цифра U+0662' "$fixtures/non-ascii-grade.csv" 2 '' "$bad_row" "${args[@]}" "$fixtures/non-ascii-grade.csv"
+scenario T26 'R09,R10,R11' 'минимум 2 и максимум 3 внутри шкалы, убывание и повтор' "$fixtures/interior-extrema.csv" \
+    0 $'AVG=2.33\nMIN=2\nMAX=3' '' "${args[@]}" "$fixtures/interior-extrema.csv"

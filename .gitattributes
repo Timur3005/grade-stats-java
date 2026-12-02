@@ -1,3 +1,7 @@
 * text=auto eol=lf
 /tests/fixtures/* -text whitespace=-trailing-space
 /tests/fixtures/invalid-utf8.csv binary
+# Preserve spaces in recorded prompts, code blocks and unified diffs.
+/prompts/requests/Q01-AUD-v1.md whitespace=-trailing-space
+/prompts/answers/Q06-E-v1.md whitespace=-trailing-space
+/evidence/defect-D01/fix.patch whitespace=-trailing-space

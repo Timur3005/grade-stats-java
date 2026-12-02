@@ -1,0 +1,31 @@
+Дата: 2026-12-02 13:27:07 +0300
+V02 — технические ограничения и просмотр исходника
+$ find src -type f -name "*.java"
+src/GradeStats.java
+$ shasum -a 256 src/GradeStats.java
+06d1e84bfccc956224fecbd3ac6c7c9a10272a7dac8fdcc255c83113236d0070  src/GradeStats.java
+$ awk 'NF {n++} END {print n, FILENAME}' src/GradeStats.java
+87 src/GradeStats.java
+Просмотр: строк только с комментариями нет; исключены только пустые; тесты не учитывались.
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
+public final class GradeStats {
+    public static void main(String[] args) {
+                throw new FormatException("HEADER");
+        } catch (FormatException e) {
+        } catch (IOException | InvalidPathException | SecurityException e) {
+            throw new FormatException("ROW " + lineNumber);
+            throw new FormatException("ROW " + lineNumber);
+            throw new FormatException("ROW " + lineNumber);
+$ jdeps -s -recursive build
+build -> java.base
+Просмотр R03: Files.newBufferedReader с UTF-8; ошибки открытия/чтения/декодирования попадают в IOException → ERROR FILE, если нет первичной FormatException.
+Просмотр R08: parseGrade бросает FormatException, цикл прерывается, catch возвращает fail; усвоения следующих строк после обнаружения нет.
+V02 PASS

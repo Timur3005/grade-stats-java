@@ -1,0 +1,401 @@
+Дата: 2026-12-02 13:25:15 +0300
+Версия программы: candidate-Q04 (src/GradeStats.java)
+06d1e84bfccc956224fecbd3ac6c7c9a10272a7dac8fdcc255c83113236d0070  src/GradeStats.java
+openjdk version "17.0.14" 2025-01-21
+OpenJDK Runtime Environment JBR-17.0.14+1-1367.22-nomod (build 17.0.14+1-b1367.22)
+OpenJDK 64-Bit Server VM JBR-17.0.14+1-1367.22-nomod (build 17.0.14+1-b1367.22, mixed mode, sharing)
+javac 17.0.14
+$ javac --release 17 -encoding UTF-8 -d build src/GradeStats.java
+(build обозначает временный каталог классов этого прогона)
+javac stdout: (пусто)
+javac stderr: (пусто)
+javac exit: 0
+
+=== T01 [R02,R11] ===
+Тип/граница: 0 вместо 1 аргумента
+Вход: нет аргументов
+Рабочий каталог: .
+$ java -cp build GradeStats
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR USAGE
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR USAGE
+Факт код: 2
+Статус: PASS
+
+=== T02 [R02,R11] ===
+Тип/граница: 2 вместо 1 аргумента
+Вход: tests/fixtures/{range,single}.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/range.csv tests/fixtures/single.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR USAGE
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR USAGE
+Факт код: 2
+Статус: PASS
+
+=== T03 [R02–R04,R07,R09–R11] ===
+Тип/граница: ровно 1 запись, нижнее значение 1, имя файла похоже на флаг
+Вход: tests/fixtures/--help
+Рабочий каталог: tests/fixtures
+$ java -cp ../../build GradeStats --help
+Ожидался stdout:
+  AVG=1.00
+  MIN=1
+  MAX=1
+Ожидался stderr: (пусто)
+Ожидался код: 0
+Факт stdout:
+  AVG=1.00
+  MIN=1
+  MAX=1
+Факт stderr: (пусто)
+Факт код: 0
+Статус: PASS
+
+=== T04 [R02–R07,R09–R11] ===
+Тип/граница: верхнее значение 5, точная половина 2.125, локаль de_DE
+Вход: tests/fixtures/rounding.csv
+Рабочий каталог: .
+$ java -Duser.language=de -Duser.country=DE -cp build GradeStats tests/fixtures/rounding.csv
+Ожидался stdout:
+  AVG=2.13
+  MIN=1
+  MAX=5
+Ожидался stderr: (пусто)
+Ожидался код: 0
+Факт stdout:
+  AVG=2.13
+  MIN=1
+  MAX=5
+Факт stderr: (пусто)
+Факт код: 0
+Статус: PASS
+
+=== T05 [R03,R11] ===
+Тип/граница: отсутствующий путь
+Вход: tests/fixtures/missing.csv (отсутствует)
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/missing.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR FILE
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR FILE
+Факт код: 2
+Статус: PASS
+
+=== T06 [R03,R11] ===
+Тип/граница: каталог вместо файла
+Вход: tests/fixtures/ (каталог)
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR FILE
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR FILE
+Факт код: 2
+Статус: PASS
+
+=== T07 [R02–R04,R07,R09–R11] ===
+Тип/граница: обе допустимые границы 1 и 5; пример README
+Вход: tests/fixtures/range.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/range.csv
+Ожидался stdout:
+  AVG=3.00
+  MIN=1
+  MAX=5
+Ожидался stderr: (пусто)
+Ожидался код: 0
+Факт stdout:
+  AVG=3.00
+  MIN=1
+  MAX=5
+Факт stderr: (пусто)
+Факт код: 0
+Статус: PASS
+
+=== T08 [R03,R11] ===
+Тип/граница: некорректная последовательность UTF-8 C3 28
+Вход: tests/fixtures/invalid-utf8.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/invalid-utf8.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR FILE
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR FILE
+Факт код: 2
+Статус: PASS
+
+=== T09 [R04,R11] ===
+Тип/граница: 0 байт: нет заголовка
+Вход: tests/fixtures/empty.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/empty.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR HEADER
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR HEADER
+Факт код: 2
+Статус: PASS
+
+=== T10 [R04,R11] ===
+Тип/граница: другой регистр заголовка
+Вход: tests/fixtures/header-case.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/header-case.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR HEADER
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR HEADER
+Факт код: 2
+Статус: PASS
+
+=== T11 [R04,R11] ===
+Тип/граница: пробел на конце заголовка
+Вход: tests/fixtures/header-space.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/header-space.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR HEADER
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR HEADER
+Факт код: 2
+Статус: PASS
+
+=== T12 [R04,R11] ===
+Тип/граница: BOM перед заголовком
+Вход: tests/fixtures/header-bom.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/header-bom.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR HEADER
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR HEADER
+Факт код: 2
+Статус: PASS
+
+=== T13 [R05,R11] ===
+Тип/граница: 0 строк после заголовка
+Вход: tests/fixtures/header-only.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/header-only.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR EMPTY
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR EMPTY
+Факт код: 2
+Статус: PASS
+
+=== T14 [R05,R11] ===
+Тип/граница: 0 непустых записей после двух пропусков
+Вход: tests/fixtures/blank-rows.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/blank-rows.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR EMPTY
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR EMPTY
+Факт код: 2
+Статус: PASS
+
+=== T15 [R06,R08,R11] ===
+Тип/граница: 0 вместо 1 разделителя
+Вход: tests/fixtures/separator-missing.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/separator-missing.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T16 [R06,R08,R11] ===
+Тип/граница: 2 вместо 1 разделителя
+Вход: tests/fixtures/separator-extra.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/separator-extra.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T17 [R06,R08,R11] ===
+Тип/граница: 0 символов в имени после strip
+Вход: tests/fixtures/blank-name.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/blank-name.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T18 [R06,R08,R11] ===
+Тип/граница: имя содержит двойные кавычки
+Вход: tests/fixtures/quoted-name.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/quoted-name.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T19 [R07,R08,R11] ===
+Тип/граница: 0 символов оценки
+Вход: tests/fixtures/blank-grade.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/blank-grade.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T20 [R07,R08,R11] ===
+Тип/граница: оценка со знаком
+Вход: tests/fixtures/signed-grade.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/signed-grade.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T21 [R07,R08,R11] ===
+Тип/граница: дробная оценка
+Вход: tests/fixtures/fractional-grade.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/fractional-grade.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T22 [R07,R08,R11] ===
+Тип/граница: ведущий ноль
+Вход: tests/fixtures/leading-zero.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/leading-zero.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T23 [R05,R07,R08,R11] ===
+Тип/граница: 0 сразу ниже диапазона; первая ошибка на физической строке 5
+Вход: tests/fixtures/first-error.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/first-error.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 5
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 5
+Факт код: 2
+Статус: PASS
+
+=== T24 [R07,R08,R11] ===
+Тип/граница: 6 сразу выше диапазона
+Вход: tests/fixtures/above-range.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/above-range.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+=== T25 [R07,R08,R11] ===
+Тип/граница: не-ASCII-цифра U+0662
+Вход: tests/fixtures/non-ascii-grade.csv
+Рабочий каталог: .
+$ java -cp build GradeStats tests/fixtures/non-ascii-grade.csv
+Ожидался stdout: (пусто)
+Ожидался stderr:
+  ERROR ROW 2
+Ожидался код: 2
+Факт stdout: (пусто)
+Факт stderr:
+  ERROR ROW 2
+Факт код: 2
+Статус: PASS
+
+SUMMARY: 25 PASS, 0 FAIL

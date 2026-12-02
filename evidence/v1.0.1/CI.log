@@ -1,0 +1,4 @@
+["Java 17","ec4ad4b177feec2178a96e7fb4624858f1b2de56","completed","success","https://github.com/Timur3005/grade-stats-java/actions/runs/46862611366",["cli","success"]]
+openjdk version "17.0.21.1" 2026-11-17
+javac 17.0.21.1
+SUMMARY: 26 PASS, 0 FAIL
